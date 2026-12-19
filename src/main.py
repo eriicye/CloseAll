@@ -1,5 +1,4 @@
 import sys
-
 import psutil
 import time
 import ctypes
@@ -9,7 +8,7 @@ SLEEP = 5
 ALL_APPS = ["msedge", "copilot", "code.exe",
               "spotify.exe", "taskmgr", "systemsettings",
               "phoneexperiencehost", "whatsapp", "discord",
-            "roblox", "intellij", "clion", "minecraft", "pycharm"]
+            "roblox", "intellij", "clion", "minecraft"]
 
 CERTAIN_APPS = ["phoneexperiencehost", "whatsapp", "discord", "roblox", "minecraft"]
 
@@ -76,3 +75,54 @@ def block_websites() -> None:
 def unblock_websites() -> None:
     with open(HOST_FILE, "w") as file:
         file.write(CONTENT)
+
+global user_input
+def showOptions() -> None:
+    print('''
+    1 - Close all apps
+    2 - Block certain apps
+    3 - Block websites
+    4 - Block websites and apps
+    5 - Unblock websites
+    6 - Quit
+    ''')
+    global user_input
+    user_input = input("What would you like to do?: ")
+
+showOptions()
+try:
+    while user_input != "6":
+        if user_input == "1":
+            print("Closing all apps")
+            close_apps(ALL_APPS)
+
+        elif user_input == "2":
+            print("Blocking certain apps indefinitely (Ctrl+C to quit)")
+
+            while True:
+                close_apps(CERTAIN_APPS)
+                time.sleep(SLEEP)
+
+        elif user_input == "3":
+            print("Blocked websites")
+
+            block_websites()
+
+        elif user_input == "4":
+            print("Blocked websites and apps indefinitely")
+
+            block_websites()
+
+            while True:
+                close_apps(CERTAIN_APPS)
+                time.sleep(SLEEP)
+
+        elif user_input == "5":
+            print("Websites unblocked")
+            unblock_websites()
+
+        showOptions()
+
+finally:
+    unblock_websites()
+    print("Websites unblocked")
